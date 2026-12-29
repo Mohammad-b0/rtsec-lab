@@ -1,0 +1,88 @@
+# EST Adapter Configuration
+# Copy to config.yaml and modify for your environment
+
+server:
+  host: "0.0.0.0"
+  port: 8443
+  tls:
+    cert_file: /path/to/server.crt
+    key_file: /path/to/server.key
+
+ca:
+  # Mode: "auto_generate" creates CA on first run, "provided" uses existing CA, "acme" uses ACME protocol
+  mode: auto_generate
+  auto_generate:
+    subject: "CN=EST Adapter CA,O=Healthcare Organization"
+    validity_days: 3650
+    storage_path: ./ca_data/
+  provided:
+    cert_file: /path/to/ca.crt
+    key_file: /path/to/ca.key
+  acme:
+    directory_url: "https://step-ca.example.com/acme/acme/directory"
+    account_email: "admin@example.com"
+    account_storage_path: ./acme_account/
+    ca_cert_file: /path/to/step-ca-root.pem
+    verify_tls: false
+    challenge_port: 80
+  scep:
+    # SCEP endpoint URL — step-ca example:  https://ca.example.com/scep/scep
+    # Microsoft ADCS example:               https://adcs.example.com/certsrv/mscep/mscep.dll
+    scep_url: "https://ca.example.com/scep/scep"
+    # Shared challenge password configured on the SCEP provisioner
+    challenge_password: "change-me"
+    # Optional: path to the CA cert PEM for TLS verification and GetCACert pre-load
+    # If omitted, the cert is fetched via GetCACert on first use
+    ca_cert_file: /path/to/ca.pem
+    verify_tls: false
+    timeout_seconds: 60
+
+auth:
+  # Method: "basic", "client_cert", or "both"
+  method: basic
+  basic:
+    users:
+      - username: device1
+        # Generate with: python -c "import bcrypt; print(bcrypt.hashpw(b'password', bcrypt.gensalt()).decode())"
+        password_hash: "$2b$12$..."
+  client_cert:
+    trust_anchors: /path/to/trust.pem
+
+validation:
+  min_key_size: 2048
+  allowed_key_types:
+    - RSA
+    - EC
+  allowed_ec_curves:
+    - secp256r1
+    - secp384r1
+  max_validity_days: 365
+  required_subject_fields:
+    - CN
+  subject_cn_pattern: "^[a-zA-Z0-9._-]+$"
+
+audit:
+  log_file: ./logs/audit.log
+  log_level: INFO
+
+# Admin API and Web UI configuration
+admin:
+  enabled: true
+  
+  api:
+    enabled: true
+    port: 8080
+    host: "0.0.0.0"
+  
+  web:
+    enabled: true
+    port: 8501
+    host: "0.0.0.0"
+  
+  database:
+    # SQLite is recommended for development
+    # Use "sqlite+aiosqlite:///./est_adapter.db" for SQLite
+    # Use "postgresql+asyncpg://user:pass@localhost:5432/est_adapter" for PostgreSQL
+    url: "sqlite+aiosqlite:///./est_adapter.db"
+    pool_size: 10
+    max_overflow: 20

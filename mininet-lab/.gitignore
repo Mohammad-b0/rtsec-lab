@@ -1,0 +1,16 @@
+# Generated lab PKI material; private keys must not be committed.
+nodes/**/*.key
+nodes/**/*.pem
+nodes/**/*.csr
+nodes/**/*.srl
+nodes/**/*.log
+# step-ca binaries and the generated CA (contains private keys)
+bin/
+nodes/h1/ca/step-ca/
+# proxy runtime data (keys, ACME account, logs)
+nodes/h2/data/
+nodes/h3/est/
+nodes/h4/est/
+*.crt
+__pycache__/
+nodes/h2/venv-path

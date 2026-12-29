@@ -1,0 +1,3 @@
+127.0.0.1 localhost
+# step-ca checks the device names over HTTP-01. They must lead to the proxy (h2).
+10.0.0.2 tdwii-scp.lab tdwii-scu.lab

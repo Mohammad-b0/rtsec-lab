@@ -1,0 +1,3 @@
+127.0.0.1 localhost
+# The SCU connects to the SCP by name, so the name must lead to h4.
+10.0.0.4 tdwii-scp.lab
