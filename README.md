@@ -146,6 +146,7 @@ The last Poetry command prints the Python environment path. It is called
 ### 5. CA and EST server
 
 ```bash
+cd rtsec-lab/
 sh mininet-lab/nodes/h1/ca/setup-step-ca.sh
 sh mininet-lab/nodes/h2/install-proxy.sh
 ```
