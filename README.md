@@ -124,7 +124,7 @@ Clone from the Ubuntu terminal, not with Git for Windows, so that the shell
 scripts keep Linux line endings.
 
 ```bash
-git clone <URL of this repository> rtsec-lab
+git clone --recurse-submodules https://github.com/Mohammad-b0/rtsec-lab.git
 cd rtsec-lab
 chmod +x mininet-lab/*.sh
 ```
