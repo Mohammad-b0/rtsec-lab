@@ -133,7 +133,6 @@ The TDW-II examples must be in a folder next to `mininet-lab`. Skip the clone if
 the folder is already there.
 
 ```bash
-git clone https://github.com/sjswerdloff/tdwii_plus_examples.git
 cd tdwii_plus_examples
 git checkout ab92d94
 poetry install
